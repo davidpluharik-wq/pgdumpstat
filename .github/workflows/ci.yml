@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: CLI smoke test
+        run: |
+          pgdumpstat --version
+          pgdumpstat sql examples/shopdb.sql > /dev/null
+          pgdumpstat sql examples/shopdb.sql --roles examples/roles.txt > /dev/null
+          pgdumpstat --json sql examples/shopdb.sql > /dev/null
+          pgdumpstat toc examples/shopdb.list > /dev/null
+          pgdumpstat --json toc examples/shopdb.list > /dev/null
+          pgdumpstat check examples/shopdb.sql > /dev/null
+          pgdumpstat check examples/shopdb.list > /dev/null
+          if pgdumpstat sql examples/issues.sql > /dev/null 2>&1; then
+            echo "expected issues.sql findings to exit 1" >&2
+            exit 1
+          else
+            test $? -eq 1
+          fi
+          if pgdumpstat check examples/issues.sql --roles examples/roles.txt > /dev/null 2>&1; then
+            echo "expected issues.sql with roles to exit 1" >&2
+            exit 1
+          else
+            test $? -eq 1
+          fi
+          if pgdumpstat toc examples/issues.list > /dev/null 2>&1; then
+            echo "expected issues.list findings to exit 1" >&2
+            exit 1
+          else
+            test $? -eq 1
+          fi
+          if pgdumpstat check examples/missing.sql > /dev/null 2>&1; then
+            echo "expected missing file to exit 2" >&2
+            exit 1
+          else
+            test $? -eq 2
+          fi
+          if pgdumpstat check examples/shopdb.list --roles examples/roles.txt > /dev/null 2>&1; then
+            echo "expected roles on TOC to exit 2" >&2
+            exit 1
+          else
+            test $? -eq 2
+          fi
+          if pgdumpstat > /dev/null 2>&1; then
+            echo "expected missing command to exit 2" >&2
+            exit 1
+          else
+            test $? -eq 2
+          fi
+
+  docs:
+    name: readme and demo drift
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Examples are reproducible
+        run: python tools/make_demo.py --check
+      - name: Check console output
+        run: python scripts/check_readme.py
+
+  lint:
+    name: lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install ruff
+        run: python -m pip install "ruff==0.17.7"
+      - name: Check
+        run: |
+          ruff check .
+          ruff format --check .

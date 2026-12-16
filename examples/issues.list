@@ -1,0 +1,21 @@
+;
+; Archive created at 2026-01-15 09:30:00 UTC
+;     dbname: shopdb
+;     TOC Entries: 7
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7
+;     Dumped by pg_dump version: 18.7
+;
+;
+; Selected TOC Entries:
+;
+9; 2615 16532 SCHEMA - shop shop_owner
+3661; 0 16551 TABLE DATA shop orders shop_owner
+228; 1259 16567 TABLE shop orders
+229; 1259 16587 TABLE shop order_items shop_owner
+229; 1259 16587 TABLE shop order_items shop_owner
+3681; 0 0 SEQUENCE SET shop missing_seq shop_owner

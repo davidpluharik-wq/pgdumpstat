@@ -1,0 +1,4 @@
+# Roles that already exist on the target cluster.
+shop_owner
+etl
+reporting

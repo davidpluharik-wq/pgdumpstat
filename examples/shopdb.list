@@ -1,0 +1,58 @@
+;
+; Archive created at 2026-01-15 09:30:00 UTC
+;     dbname: shopdb
+;     TOC Entries: 43
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7 (Debian 18.7-1)
+;     Dumped by pg_dump version: 18.7 (Debian 18.7-1)
+;
+;
+; Selected TOC Entries:
+;
+8; 2615 16533 SCHEMA - audit etl
+9; 2615 16532 SCHEMA - shop shop_owner
+3673; 0 0 ACL - SCHEMA shop shop_owner
+3; 3079 16427 EXTENSION - citext 
+4; 3079 16389 EXTENSION - pgcrypto 
+3674; 0 0 COMMENT - EXTENSION citext 
+954; 1247 16545 TYPE shop money_pair shop_owner
+951; 1247 16535 TYPE shop order_status shop_owner
+957; 1247 16547 DOMAIN shop email shop_owner
+327; 1255 16621 FUNCTION audit log_order() etl
+326; 1255 16620 FUNCTION shop order_total(bigint) shop_owner
+231; 1259 16605 TABLE audit order_log etl
+226; 1259 16551 TABLE shop customers shop_owner
+229; 1259 16587 TABLE shop order_items shop_owner
+228; 1259 16567 TABLE shop orders shop_owner
+225; 1259 16550 SEQUENCE shop customers_id_seq shop_owner
+224; 1259 16549 SEQUENCE shop orders_id_seq shop_owner
+230; 1259 16604 SEQUENCE audit order_log_id_seq etl
+3677; 0 0 SEQUENCE OWNED BY audit order_log_id_seq etl
+3679; 0 0 SEQUENCE OWNED BY shop customers_id_seq shop_owner
+3680; 0 0 SEQUENCE OWNED BY shop orders_id_seq shop_owner
+3488; 2604 16554 DEFAULT shop customers id shop_owner
+3490; 2604 16570 DEFAULT shop orders id shop_owner
+3493; 2604 16608 DEFAULT audit order_log id etl
+3666; 0 16605 TABLE DATA audit order_log etl
+3661; 0 16551 TABLE DATA shop customers shop_owner
+3664; 0 16587 TABLE DATA shop order_items shop_owner
+3663; 0 16567 TABLE DATA shop orders shop_owner
+3681; 0 0 SEQUENCE SET audit order_log_id_seq etl
+3682; 0 0 SEQUENCE SET shop customers_id_seq shop_owner
+3683; 0 0 SEQUENCE SET shop orders_id_seq shop_owner
+3507; 2606 16614 CONSTRAINT audit order_log order_log_pkey etl
+3498; 2606 16565 CONSTRAINT shop customers customers_email_key shop_owner
+3500; 2606 16563 CONSTRAINT shop customers customers_pkey shop_owner
+3505; 2606 16598 CONSTRAINT shop order_items order_items_pkey shop_owner
+3503; 2606 16580 CONSTRAINT shop orders orders_pkey shop_owner
+3501; 1259 16586 INDEX shop orders_customer_idx shop_owner
+3502; 1259 16587 INDEX shop customers_email_key shop_owner
+3509; 2606 16599 FK CONSTRAINT shop order_items order_items_order_id_fkey shop_owner
+3508; 2606 16581 FK CONSTRAINT shop orders orders_customer_id_fkey shop_owner
+3510; 2620 16622 TRIGGER shop orders orders_audit shop_owner
+3678; 0 0 COMMENT shop TABLE orders shop_owner
+232; 1259 16615 VIEW shop customer_totals reporting

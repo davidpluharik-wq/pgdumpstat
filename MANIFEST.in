@@ -1,0 +1,12 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include pgdumpstat/py.typed
+include examples/shopdb.sql
+include examples/shopdb.list
+include examples/issues.sql
+include examples/issues.list
+include examples/roles.txt
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include tools *.py
