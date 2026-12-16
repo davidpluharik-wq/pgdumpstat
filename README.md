@@ -1,5 +1,7 @@
 # pgdumpstat
 
+[![CI](https://github.com/davidpluharik-wq/pgdumpstat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpluharik-wq/pgdumpstat/actions/workflows/ci.yml)
+
 Offline analyzer for plain `pg_dump`/`pg_dumpall` SQL scripts and `pg_restore -l`
 TOC lists: table sizes, ownership, extensions, restore-order hazards and missing
 targets. It never connects to a database, never executes SQL, and has no runtime
